@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNS Trust - Sri Vinayaka Temple</title>
+  <meta name="description" content="Welcome to VNS Trust - Sri Vinayaka Temple. Seek the blessings of Lord Vinayaka. Book poojas, make donations, and stay connected." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saffron: { 50:'#FFF8F0',100:'#FFECD6',200:'#FFD6A8',300:'#FFBC75',400:'#FF9F3D',500:'#FF8C00',600:'#E67A00',700:'#CC6B00' },
+            temple: { red:'#8B1A1A', darkred:'#6B0F0F', gold:'#D4A017', cream:'#FFF8F0', maroon:'#800020' }
+          },
+          fontFamily: { heading: ['Georgia','Times New Roman','serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFF8F0]">
+
+  <!-- Decorative top border -->
+  <div class="h-1.5 bg-gradient-to-r from-temple-red via-saffron-500 to-temple-red"></div>
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-gradient-to-br from-saffron-500 to-temple-red rounded-full flex items-center justify-center shadow-lg">
+            <span class="text-white text-2xl font-bold">ॐ</span>
+          </div>
+          <div>
+            <h1 class="text-xl font-heading font-bold text-temple-red leading-tight" data-i18n="site.name">VNS Trust</h1>
+            <p class="text-xs text-saffron-600 font-medium" data-i18n="site.subtitle">Sri Vinayaka Temple</p>
+          </div>
+        </a>
+        <div class="hidden lg:flex items-center space-x-1">
+          <a href="index.html" class="px-4 py-2 text-sm font-medium text-saffron-600 bg-saffron-50 rounded-lg" data-i18n="nav.home">Home</a>
+          <a href="about.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all" data-i18n="nav.about">About</a>
+          <a href="services.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all" data-i18n="nav.poojas">Poojas &amp; Sevas</a>
+          <a href="events.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all" data-i18n="nav.events">Events</a>
+          <a href="donations.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all" data-i18n="nav.donations">Donations</a>
+          <a href="gallery.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all" data-i18n="nav.gallery">Gallery</a>
+          <a href="contact.html" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all" data-i18n="nav.contact">Contact</a>
+          <a href="services.html" class="ml-4 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm py-2 px-6 rounded-lg transition-all shadow-md" data-i18n="nav.bookPooja">Book Pooja</a>
+          <button id="lang-toggle" onclick="toggleLanguage()" class="ml-3 lang-toggle">ಕನ್ನಡ</button>
+          <span id="auth-nav-desktop" class="flex items-center ml-2"></span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-gray-600 hover:text-saffron-600 hover:bg-saffron-50" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="menu-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lg:hidden hidden pb-4 border-t border-gray-100" id="mobile-menu">
+        <div class="flex flex-col space-y-1 pt-4">
+          <a href="index.html" class="px-4 py-3 text-sm font-medium text-saffron-600 bg-saffron-50 rounded-lg">Home</a>
+          <a href="about.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg">About</a>
+          <a href="services.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg">Poojas &amp; Sevas</a>
+          <a href="events.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg">Events</a>
+          <a href="donations.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg">Donations</a>
+          <a href="gallery.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg">Gallery</a>
+          <a href="contact.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg">Contact</a>
+          <a href="services.html" class="mx-4 mt-2 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm py-2 px-6 rounded-lg text-center" data-i18n="nav.bookPooja">Book Pooja</a>
+          <button onclick="toggleLanguage()" class="mx-4 mt-2 lang-toggle">ಕನ್ನಡ</button>
+          <div id="auth-nav-mobile" class="flex flex-col space-y-1 mx-4 mt-2"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow">
+    <!-- Hero Banner Carousel -->
+    <section class="banner-carousel" id="hero-banner">
+      <!-- Slides injected by JS -->
+      <div id="banner-slides"></div>
+
+      <!-- Subtle bottom gradient for caption -->
+      <div class="banner-overlay"></div>
+
+      <!-- Small caption at bottom of image -->
+      <div class="banner-caption-bar">
+        <p class="text-sm md:text-base text-gray-100 font-medium" id="banner-caption">Abhaya Ganapathaye Namaha</p>
+      </div>
+
+      <!-- Navigation arrows -->
+      <button class="banner-arrow prev" onclick="prevSlide()" aria-label="Previous slide">&#10094;</button>
+      <button class="banner-arrow next" onclick="nextSlide()" aria-label="Next slide">&#10095;</button>
+
+      <!-- Dots -->
+      <div class="banner-dots" id="banner-dots"></div>
+    </section>
+
+    <!-- Hero Text Section (below carousel) -->
+    <section class="bg-gradient-to-b from-temple-red to-red-950 text-white py-10 text-center">
+      <div class="max-w-3xl mx-auto px-4">
+        <p class="text-saffron-300 font-medium text-base mb-2 tracking-wide" data-i18n="home.hero.sloka">|| ಶ್ರೀ ವಿನಾಯಕ ದೇವರ ಕೃಪೆ ||</p>
+        <h2 class="text-3xl md:text-5xl font-heading font-bold mb-2 leading-tight">
+          VNS Trust
+          <span class="block text-saffron-300 text-xl md:text-2xl mt-1">Sri Vinayaka Temple</span>
+        </h2>
+        <p class="text-sm md:text-base text-gray-300 mb-6 max-w-xl mx-auto leading-relaxed" data-i18n="home.hero.desc">
+          Seek the divine blessings of Lord Vinayaka — the remover of obstacles,
+          the god of beginnings, and the patron of arts and sciences.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="services.html" class="bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-2.5 px-6 rounded-lg transition-all duration-300 shadow-lg pulse-glow" data-i18n="home.hero.bookPooja">Book a Pooja</a>
+          <a href="donations.html" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold py-2.5 px-6 rounded-lg transition-all duration-300 border border-white/20" data-i18n="home.hero.makeDonation">Make a Donation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Pooja Timings -->
+    <section class="py-16 md:py-20 bg-[#FFF8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-heading font-bold text-temple-red mb-3" data-i18n="home.poojaTimings">Daily Pooja Timings</h2>
+          <div class="h-0.5 w-32 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mb-4"></div>
+          <p class="text-gray-600 max-w-2xl mx-auto" data-i18n="home.poojaTimingsDesc">Join us for daily worship services. The temple is open from 6:30 AM to 9:00 AM and 6:30 PM to 9:00 PM.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="pooja-timings">
+          <!-- Pooja cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Sevas -->
+    <section class="py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-heading font-bold text-temple-red mb-3" data-i18n="home.specialSevas">Special Sevas &amp; Poojas</h2>
+          <div class="h-0.5 w-32 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mb-4"></div>
+          <p class="text-gray-600 max-w-2xl mx-auto" data-i18n="home.specialSevasDesc">Book special poojas and sevas for yourself and your family. Each seva is performed with traditional vedic rituals.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="special-sevas">
+          <!-- Seva cards rendered by JS -->
+        </div>
+        <div class="text-center mt-10">
+          <a href="services.html" class="bg-temple-red hover:bg-[#6B0F0F] text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 shadow-md inline-block" data-i18n="home.viewAllSevas">View All Sevas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="py-16 md:py-20 bg-[#FFF8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-heading font-bold text-temple-red mb-3" data-i18n="home.upcomingEvents">Upcoming Events</h2>
+          <div class="h-0.5 w-32 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mb-4"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="upcoming-events">
+          <!-- Event cards rendered by JS -->
+        </div>
+        <div class="text-center mt-10">
+          <a href="events.html" class="bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 shadow-md inline-block" data-i18n="home.viewAllEvents">View All Events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation CTA -->
+    <section class="py-16 md:py-20 bg-gradient-to-r from-temple-red via-temple-maroon to-[#6B0F0F] text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5">
+        <div class="absolute top-0 left-0 text-[15rem] font-heading">ॐ</div>
+        <div class="absolute bottom-0 right-0 text-[15rem] font-heading">ॐ</div>
+      </div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4" data-i18n="home.supportTemple">Support Our Temple</h2>
+        <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto" data-i18n="home.supportDesc">
+          Your generous donations help us maintain the temple, conduct daily poojas,
+          support annadhanam, and serve the community. All donations are eligible for
+          tax exemption under Section 80G.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="donations.html" class="bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-4 px-10 rounded-lg transition-all shadow-lg text-lg" data-i18n="home.donateNow">Donate Now</a>
+          <a href="about.html" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold py-4 px-10 rounded-lg transition-all border border-white/20 text-lg" data-i18n="home.learnMore">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Cards -->
+    <section class="py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center p-8 bg-saffron-50 rounded-xl">
+            <div class="w-16 h-16 bg-saffron-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-gray-800 mb-2" data-i18n="home.templeTimings">Temple Timings</h3>
+            <p class="text-gray-600" data-i18n="home.templeTimingsVal">Morning: 6:30 AM – 9:00 AM<br/>Evening: 6:30 PM – 9:00 PM</p>
+          </div>
+          <div class="text-center p-8 bg-saffron-50 rounded-xl">
+            <div class="w-16 h-16 bg-temple-red rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-gray-800 mb-2" data-i18n="home.location">Location</h3>
+            <p class="text-gray-600" data-i18n="home.locationVal">Abhaya Ganapathi Temple,<br/>Vinayaka Nagar, Medahalli,<br/>K.R. Puram, Bangalore – 560049</p>
+          </div>
+          <div class="text-center p-8 bg-saffron-50 rounded-xl">
+            <div class="w-16 h-16 bg-[#D4A017] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-gray-800 mb-2" data-i18n="home.contactUs">Contact Us</h3>
+            <p class="text-gray-600">Phone: +91 99013 03282<br/>Email: vinayakanagareekavedhike@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-temple-red text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-saffron-500 rounded-full flex items-center justify-center"><span class="text-white text-xl font-bold">ॐ</span></div>
+            <div><h3 class="text-lg font-heading font-bold">VNS Trust</h3><p class="text-saffron-300 text-xs">Sri Vinayaka Temple</p></div>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed" data-i18n="footer.dedicated">Dedicated to Lord Vinayaka, the remover of obstacles. We welcome all devotees to seek blessings.</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-heading font-bold mb-4 text-saffron-300" data-i18n="footer.quickLinks">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="about.html" class="text-gray-300 hover:text-saffron-300 text-sm transition-colors" data-i18n="footer.aboutTemple">About Temple</a></li>
+            <li><a href="services.html" class="text-gray-300 hover:text-saffron-300 text-sm transition-colors">Poojas &amp; Sevas</a></li>
+            <li><a href="events.html" class="text-gray-300 hover:text-saffron-300 text-sm transition-colors">Events</a></li>
+            <li><a href="donations.html" class="text-gray-300 hover:text-saffron-300 text-sm transition-colors">Donations</a></li>
+            <li><a href="gallery.html" class="text-gray-300 hover:text-saffron-300 text-sm transition-colors">Gallery</a></li>
+            <li><a href="contact.html" class="text-gray-300 hover:text-saffron-300 text-sm transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-heading font-bold mb-4 text-saffron-300" data-i18n="footer.ourSevas">Our Sevas</h4>
+          <ul class="space-y-2 text-gray-300 text-sm">
+            <li>Ganapathi Abhishekam</li><li>Archana</li><li>Ganapathi Homam</li><li>Modaka Pooja</li><li>Sankatahara Chaturthi Pooja</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-heading font-bold mb-4 text-saffron-300" data-i18n="footer.visitUs">Visit Us</h4>
+          <div class="space-y-3 text-sm text-gray-300">
+            <div class="flex items-start space-x-2">
+              <svg class="w-5 h-5 text-saffron-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span data-i18n="footer.address">Abhaya Ganapathi Temple,<br/>Vinayaka Nagar, Medahalli,<br/>K.R. Puram, Bangalore – 560049</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5 text-saffron-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>+91 99013 03282</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5 text-saffron-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>vinayakanagareekavedhike@gmail.com</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5 text-saffron-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span data-i18n="footer.timings">Daily: 6:30 AM–9:00 AM &amp; 6:30 PM–9:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-red-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+        <p data-i18n="footer.rights">&copy; 2026 VNS Trust. All rights reserved.</p>
+        <p class="mt-2 md:mt-0" data-i18n="footer.madeWith">Made with devotion for Lord Vinayaka 🙏</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initBannerCarousel();
+    renderHomePage();
+    updateAuthNav();
+  </script>
+</body>
+</html>

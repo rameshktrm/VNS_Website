@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donations - VNS Trust | Sri Vinayaka Temple</title>
+  <meta name="description" content="Make a donation to VNS Trust. Support temple maintenance, annadhanam, education, and community welfare. 80G tax exemption available."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          saffron: { 50:'#FFF8F0',100:'#FFECD6',200:'#FFD6A8',300:'#FFBC75',400:'#FF9F3D',500:'#FF8C00',600:'#E67A00',700:'#CC6B00' },
+          temple: { red:'#8B1A1A', darkred:'#6B0F0F', gold:'#D4A017', cream:'#FFF8F0', maroon:'#800020' }
+        },
+        fontFamily: { heading: ['Georgia','Times New Roman','serif'] }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFF8F0]">
+  <div class="h-1.5 bg-gradient-to-r from-temple-red via-saffron-500 to-temple-red"></div>
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-gradient-to-br from-saffron-500 to-temple-red rounded-full flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">ॐ</span></div>
+          <div><h1 data-i18n="site.name" class="text-xl font-heading font-bold text-temple-red leading-tight">VNS Trust</h1><p data-i18n="site.subtitle" class="text-xs text-saffron-600 font-medium">Sri Vinayaka Temple</p></div>
+        </a>
+        <div class="hidden lg:flex items-center space-x-1">
+          <a href="index.html" data-i18n="nav.home" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Home</a>
+          <a href="about.html" data-i18n="nav.about" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">About</a>
+          <a href="services.html" data-i18n="nav.poojas" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Poojas &amp; Sevas</a>
+          <a href="events.html" data-i18n="nav.events" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Events</a>
+          <a href="donations.html" data-i18n="nav.donations" class="px-4 py-2 text-sm font-medium text-saffron-600 bg-saffron-50 rounded-lg">Donations</a>
+          <a href="gallery.html" data-i18n="nav.gallery" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Gallery</a>
+          <a href="contact.html" data-i18n="nav.contact" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Contact</a>
+          <a href="services.html" data-i18n="nav.bookPooja" class="ml-4 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm py-2 px-6 rounded-lg transition-all shadow-md">Book Pooja</a>
+          <button id="lang-toggle" onclick="toggleLanguage()" class="ml-3 lang-toggle">ಕನ್ನಡ</button>
+          <span id="auth-nav-desktop" class="flex items-center ml-2"></span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-gray-600" aria-label="Toggle menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+      <div class="lg:hidden hidden pb-4 border-t border-gray-100" id="mobile-menu"><div class="flex flex-col space-y-1 pt-4"><a href="index.html" class="px-4 py-3 text-sm font-medium text-gray-700 rounded-lg">Home</a><a href="about.html" class="px-4 py-3 text-sm font-medium text-gray-700 rounded-lg">About</a><a href="services.html" class="px-4 py-3 text-sm font-medium text-gray-700 rounded-lg">Poojas</a><a href="events.html" class="px-4 py-3 text-sm font-medium text-gray-700 rounded-lg">Events</a><a href="donations.html" class="px-4 py-3 text-sm font-medium text-saffron-600 bg-saffron-50 rounded-lg">Donations</a><a href="gallery.html" class="px-4 py-3 text-sm font-medium text-gray-700 rounded-lg">Gallery</a><a href="contact.html" class="px-4 py-3 text-sm font-medium text-gray-700 rounded-lg">Contact</a><button onclick="toggleLanguage()" class="mx-4 mt-2 lang-toggle">ಕನ್ನಡ</button><div id="auth-nav-mobile" class="flex flex-col space-y-1 mx-4 mt-2"></div></div></div>
+    </div>
+  </nav>
+
+  <main class="flex-grow">
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-temple-red to-[#6B0F0F] text-white py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 data-i18n="donations.title" class="text-4xl md:text-5xl font-heading font-bold mb-4">Donations &amp; Offerings</h2>
+        <p data-i18n="donations.subtitle" class="text-lg text-gray-200 max-w-2xl mx-auto">Your generous contributions help us maintain the temple, serve the community, and preserve sacred traditions.</p>
+      </div>
+    </section>
+
+    <!-- 80G Badge -->
+    <section class="py-6 bg-orange-50 border-b border-orange-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-center gap-4 text-center md:text-left">
+        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-green-600 text-2xl">✓</span></div>
+        <div>
+          <p data-i18n="donations.taxBadge" class="font-semibold text-gray-800">Tax Exemption under Section 80G</p>
+          <p class="text-sm text-gray-600">All donations to VNS Trust are eligible for tax deduction. A receipt will be emailed to you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purposes -->
+    <section class="py-16 bg-[#FFF8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="donations.selectCause" class="text-3xl font-heading font-bold text-temple-red mb-3">Choose a Cause</h2>
+          <div class="h-0.5 w-32 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mb-4"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="purpose-grid"></div>
+
+        <!-- Donation Form -->
+        <div id="donation-section" class="hidden max-w-2xl mx-auto">
+          <div class="bg-white rounded-2xl shadow-lg p-8 border border-orange-100">
+            <div class="text-center mb-6">
+              <span class="text-4xl" id="donation-icon">🙏</span>
+              <h3 class="text-2xl font-heading font-bold text-temple-red mt-2" id="donation-title">Donation</h3>
+            </div>
+
+            <!-- Amount buttons -->
+            <div class="mb-6">
+              <label data-i18n="donations.amount" class="form-label">Donation Amount *</label>
+              <div class="grid grid-cols-3 gap-3 mb-3">
+                <button type="button" onclick="selectAmount(101)" data-amt="101" class="amt-btn py-3 rounded-lg font-semibold bg-orange-50 text-orange-700 border border-orange-200 transition-all">₹101</button>
+                <button type="button" onclick="selectAmount(251)" data-amt="251" class="amt-btn py-3 rounded-lg font-semibold bg-orange-50 text-orange-700 border border-orange-200 transition-all">₹251</button>
+                <button type="button" onclick="selectAmount(501)" data-amt="501" class="amt-btn py-3 rounded-lg font-semibold bg-orange-50 text-orange-700 border border-orange-200 transition-all">₹501</button>
+                <button type="button" onclick="selectAmount(1001)" data-amt="1001" class="amt-btn py-3 rounded-lg font-semibold bg-orange-50 text-orange-700 border border-orange-200 transition-all">₹1,001</button>
+                <button type="button" onclick="selectAmount(2001)" data-amt="2001" class="amt-btn py-3 rounded-lg font-semibold bg-orange-50 text-orange-700 border border-orange-200 transition-all">₹2,001</button>
+                <button type="button" onclick="selectAmount(5001)" data-amt="5001" class="amt-btn py-3 rounded-lg font-semibold bg-orange-50 text-orange-700 border border-orange-200 transition-all">₹5,001</button>
+              </div>
+              <input type="number" id="custom-amount" min="1" oninput="updateDonateBtn()" class="form-input" placeholder="Or enter custom amount"/>
+            </div>
+
+            <form onsubmit="submitDonation(event)" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="form-label" for="d-name">Full Name *</label><input type="text" id="d-name" name="name" required class="form-input" placeholder="Enter your full name"/></div>
+                <div><label class="form-label" for="d-email">Email *</label><input type="email" id="d-email" name="email" required class="form-input" placeholder="your@email.com"/></div>
+              </div>
+              <div><label class="form-label" for="d-phone">Phone Number *</label><input type="tel" id="d-phone" name="phone" required class="form-input" placeholder="+91 98765 43210"/></div>
+              <div><label class="form-label" for="d-message">Message (Optional)</label><textarea id="d-message" name="message" rows="3" class="form-input" placeholder="Any special message or dedication..."></textarea></div>
+              <button type="submit" id="donate-btn" disabled class="w-full bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-4 rounded-lg transition-all text-lg shadow-md disabled:opacity-50 disabled:cursor-not-allowed">Select an amount</button>
+              <p class="text-xs text-gray-500 text-center">Online payment integration coming soon. Our team will contact you for payment details.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-temple-red text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div><div class="flex items-center space-x-3 mb-4"><div class="w-10 h-10 bg-saffron-500 rounded-full flex items-center justify-center"><span class="text-white text-xl font-bold">ॐ</span></div><div><h3 class="text-lg font-heading font-bold">VNS Trust</h3><p class="text-saffron-300 text-xs">Sri Vinayaka Temple</p></div></div><p class="text-gray-300 text-sm">Dedicated to Lord Vinayaka.</p></div>
+        <div><h4 class="text-lg font-heading font-bold mb-4 text-saffron-300">Quick Links</h4><ul class="space-y-2"><li><a href="about.html" class="text-gray-300 hover:text-saffron-300 text-sm">About</a></li><li><a href="services.html" class="text-gray-300 hover:text-saffron-300 text-sm">Poojas</a></li><li><a href="events.html" class="text-gray-300 hover:text-saffron-300 text-sm">Events</a></li><li><a href="donations.html" class="text-gray-300 hover:text-saffron-300 text-sm">Donations</a></li><li><a href="contact.html" class="text-gray-300 hover:text-saffron-300 text-sm">Contact</a></li></ul></div>
+        <div><h4 class="text-lg font-heading font-bold mb-4 text-saffron-300">Our Sevas</h4><ul class="space-y-2 text-gray-300 text-sm"><li>Ganapathi Abhishekam</li><li>Archana</li><li>Ganapathi Homam</li></ul></div>
+        <div><h4 class="text-lg font-heading font-bold mb-4 text-saffron-300">Visit Us</h4><div class="space-y-2 text-sm text-gray-300"><p>Vinayaka Nagar, Medahalli,<br/>K.R. Puram, Bangalore – 560049</p><p>+91 99013 03282</p><p>vinayakanagareekavedhike@gmail.com</p></div></div>
+      </div>
+    </div>
+    <div class="border-t border-red-900"><div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400"><p>&copy; 2026 VNS Trust.</p><p class="mt-2 md:mt-0">Made with devotion 🙏</p></div></div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+  <script>renderDonationsPage(); updateAuthNav();</script>
+</body>
+</html>

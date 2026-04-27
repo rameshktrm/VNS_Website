@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - VNS Trust | Sri Vinayaka Temple</title>
+  <meta name="description" content="Learn about VNS Trust, our history, mission, and the trust members dedicated to serving Lord Vinayaka."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          saffron: { 50:'#FFF8F0',100:'#FFECD6',200:'#FFD6A8',300:'#FFBC75',400:'#FF9F3D',500:'#FF8C00',600:'#E67A00',700:'#CC6B00' },
+          temple: { red:'#8B1A1A', darkred:'#6B0F0F', gold:'#D4A017', cream:'#FFF8F0', maroon:'#800020' }
+        },
+        fontFamily: { heading: ['Georgia','Times New Roman','serif'] }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFF8F0]">
+  <div class="h-1.5 bg-gradient-to-r from-temple-red via-saffron-500 to-temple-red"></div>
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-gradient-to-br from-saffron-500 to-temple-red rounded-full flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">ॐ</span></div>
+          <div><h1 data-i18n="site.name" class="text-xl font-heading font-bold text-temple-red leading-tight">VNS Trust</h1><p data-i18n="site.subtitle" class="text-xs text-saffron-600 font-medium">Sri Vinayaka Temple</p></div>
+        </a>
+        <div class="hidden lg:flex items-center space-x-1">
+          <a href="index.html" data-i18n="nav.home" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Home</a>
+          <a href="about.html" data-i18n="nav.about" class="px-4 py-2 text-sm font-medium text-saffron-600 bg-saffron-50 rounded-lg">About</a>
+          <a href="services.html" data-i18n="nav.poojas" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Poojas &amp; Sevas</a>
+          <a href="events.html" data-i18n="nav.events" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Events</a>
+          <a href="donations.html" data-i18n="nav.donations" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Donations</a>
+          <a href="gallery.html" data-i18n="nav.gallery" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Gallery</a>
+          <a href="contact.html" data-i18n="nav.contact" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-saffron-600 hover:bg-saffron-50 rounded-lg transition-all">Contact</a>
+          <a href="services.html" data-i18n="nav.bookPooja" class="ml-4 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm py-2 px-6 rounded-lg transition-all shadow-md">Book Pooja</a>
+          <button id="lang-toggle" onclick="toggleLanguage()" class="ml-3 lang-toggle">ಕನ್ನಡ</button>
+          <span id="auth-nav-desktop" class="flex items-center ml-2"></span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-gray-600 hover:text-saffron-600 hover:bg-saffron-50" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <div class="lg:hidden hidden pb-4 border-t border-gray-100" id="mobile-menu">
+        <div class="flex flex-col space-y-1 pt-4">
+          <a href="index.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:bg-saffron-50 rounded-lg">Home</a>
+          <a href="about.html" class="px-4 py-3 text-sm font-medium text-saffron-600 bg-saffron-50 rounded-lg">About</a>
+          <a href="services.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:bg-saffron-50 rounded-lg">Poojas &amp; Sevas</a>
+          <a href="events.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:bg-saffron-50 rounded-lg">Events</a>
+          <a href="donations.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:bg-saffron-50 rounded-lg">Donations</a>
+          <a href="gallery.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:bg-saffron-50 rounded-lg">Gallery</a>
+          <a href="contact.html" class="px-4 py-3 text-sm font-medium text-gray-700 hover:bg-saffron-50 rounded-lg">Contact</a>
+          <a href="services.html" class="mx-4 mt-2 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm py-2 px-6 rounded-lg transition-all shadow-md text-center">Book Pooja</a>
+          <button onclick="toggleLanguage()" class="mx-4 mt-2 lang-toggle">ಕನ್ನಡ</button>
+          <div id="auth-nav-mobile" class="flex flex-col space-y-1 mx-4 mt-2"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow">
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-temple-red to-[#6B0F0F] text-white py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 data-i18n="about.title" class="text-4xl md:text-5xl font-heading font-bold mb-4">About VNS Trust</h2>
+        <p data-i18n="about.subtitle" class="text-lg text-gray-200 max-w-2xl mx-auto">A legacy of devotion, service, and community since 1985</p>
+      </div>
+    </section>
+
+    <!-- About Lord Vinayaka -->
+    <section class="py-16 bg-[#FFF8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 data-i18n="about.lordTitle" class="text-3xl font-heading font-bold text-temple-red mb-6">Lord Vinayaka — The Remover of Obstacles</h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed">
+              <p data-i18n="about.lordP1">Lord Vinayaka, also known as Ganesha, Ganapathi, and Pillayar, is one of the most widely worshipped deities in Hinduism. He is revered as the god of beginnings, the remover of obstacles, and the patron of arts, sciences, and intellect.</p>
+              <p data-i18n="about.lordP2">With his elephant head symbolizing wisdom and his large ears representing attentive listening, Lord Vinayaka teaches us the values of humility, perseverance, and devotion. The modak in his hand signifies the sweetness of the realized inner self.</p>
+              <p data-i18n="about.lordP3">Devotees invoke Lord Vinayaka before beginning any new venture — be it a new business, house construction, education, or any important undertaking — seeking his blessings for success and the removal of all obstacles.</p>
+            </div>
+          </div>
+          <div class="bg-gradient-to-br from-saffron-100 to-saffron-200 rounded-2xl p-8 text-center">
+            <div class="text-8xl mb-4">🙏</div>
+            <div class="bg-white/60 backdrop-blur-sm rounded-xl p-6">
+              <p data-i18n="about.sloka" class="text-lg font-heading text-temple-red italic leading-relaxed">
+                &ldquo;ವಕ್ರ ತುಂಡ ಮಹಾಕಾಯ<br/>ಸೂರ್ಯ ಕೋಟಿ ಸಮಪ್ರಭ<br/>ನಿರ್ವಿಘ್ನಂ ಕುರು ಮೇ ದೇವ<br/>ಸರ್ವ ಕಾರ್ಯೇಷು ಸರ್ವದಾ&rdquo;
+              </p>
+              <p data-i18n="about.slokaDesc" class="text-sm text-gray-600 mt-3">— Vinayaka Slokam (Prayer for removal of obstacles)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="about.mission" class="text-3xl font-heading font-bold text-temple-red mb-3">Our Mission</h2>
+          <div class="h-0.5 w-32 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mb-6"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center p-6">
+            <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🛕</span></div>
+            <h3 data-i18n="about.spiritual" class="text-xl font-heading font-bold text-gray-800 mb-3">Spiritual Service</h3>
+            <p data-i18n="about.spiritualDesc" class="text-gray-600">Conduct daily poojas, festivals, and rituals with authenticity and devotion, preserving sacred traditions for future generations.</p>
+          </div>
+          <div class="text-center p-6">
+            <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🤝</span></div>
+            <h3 data-i18n="about.community" class="text-xl font-heading font-bold text-gray-800 mb-3">Community Welfare</h3>
+            <p data-i18n="about.communityDesc" class="text-gray-600">Serve the community through annadhanam, educational support, cultural programs, and assistance to the underprivileged.</p>
+          </div>
+          <div class="text-center p-6">
+            <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">📚</span></div>
+            <h3 data-i18n="about.cultural" class="text-xl font-heading font-bold text-gray-800 mb-3">Cultural Preservation</h3>
+            <p data-i18n="about.culturalDesc" class="text-gray-600">Promote Hindu culture, arts, music, and vedic knowledge through regular workshops, classes, and cultural events.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-16 bg-[#FFF8F0]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="about.journey" class="text-3xl font-heading font-bold text-temple-red mb-3">Our Journey</h2>
+          <div class="h-0.5 w-32 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mb-6"></div>
+        </div>
+        <div class="space-y-6">
+          <div class="flex items-start space-x-4"><div class="flex-shrink-0 w-20 text-right"><span class="text-lg font-bold text-saffron-600">1985</span></div><div class="flex-shrink-0 flex flex-col items-center"><div class="w-4 h-4 bg-temple-red rounded-full"></div><div class="w-0.5 h-12 bg-saffron-300"></div></div><div class="bg-white rounded-lg p-4 shadow-sm flex-grow border border-orange-100"><p class="text-gray-700">Temple foundation stone laid by revered elders</p></div></div>
+          <div class="flex items-start space-x-4"><div class="flex-shrink-0 w-20 text-right"><span class="text-lg font-bold text-saffron-600">1988</span></div><div class="flex-shrink-0 flex flex-col items-center"><div class="w-4 h-4 bg-temple-red rounded-full"></div><div class="w-0.5 h-12 bg-saffron-300"></div></div><div class="bg-white rounded-lg p-4 shadow-sm flex-grow border border-orange-100"><p class="text-gray-700">Main sanctum (Garbhagriha) constructed and consecrated</p></div></div>
+          <div class="flex items-start space-x-4"><div class="flex-shrink-0 w-20 text-right"><span class="text-lg font-bold text-saffron-600">1995</span></div><div class="flex-shrink-0 flex flex-col items-center"><div class="w-4 h-4 bg-temple-red rounded-full"></div><div class="w-0.5 h-12 bg-saffron-300"></div></div><div class="bg-white rounded-lg p-4 shadow-sm flex-grow border border-orange-100"><p class="text-gray-700">Rajagopuram built and Kumbhabhishekam performed</p></div></div>
+          <div class="flex items-start space-x-4"><div class="flex-shrink-0 w-20 text-right"><span class="text-lg font-bold text-saffron-600">2005</span></div><div class="flex-shrink-0 flex flex-col items-center"><div class="w-4 h-4 bg-temple-red rounded-full"></div><div class="w-0.5 h-12 bg-saffron-300"></div></div><div class="bg-white rounded-lg p-4 shadow-sm flex-grow border border-orange-100"><p class="text-gray-700">VNS Trust formally registered for temple management</p></div></div>
+          <div class="flex items-start space-x-4"><div class="flex-shrink-0 w-20 text-right"><span class="text-lg font-bold text-saffron-600">2010</span></div><div class="flex-shrink-0 flex flex-col items-center"><div class="w-4 h-4 bg-temple-red rounded-full"></div><div class="w-0.5 h-12 bg-saffron-300"></div></div><div class="bg-white rounded-lg p-4 shadow-sm flex-grow border border-orange-100"><p class="text-gray-700">Community hall and dining hall constructed</p></div></div>
+          <div class="flex items-start space-x-4"><div class="flex-shrink-0 w-20 text-right"><span class="text-lg font-bold text-saffron-600">2018</span></div><div class="flex-shrink-0 flex flex-col items-center"><div class="w-4 h-4 bg-temple-red rounded-full"></div><div class="w-0.5 h-12 bg-saffron-300"></div></div><div class="bg-white rounded-lg p-4 shadow-sm flex-grow border border-orange-100"><p class="text-gray-700">Major renovation and second Kumbhabhishekam</p></div></div>
+          <div class="flex items-start space-x-4"><div class="flex-shrink-0 w-20 text-right"><span class="text-lg font-bold text-saffron-600">2024</span></div><div class="flex-shrink-0 flex flex-col items-center"><div class="w-4 h-4 bg-temple-red rounded-full"></div></div><div class="bg-white rounded-lg p-4 shadow-sm flex-grow border border-orange-100"><p class="text-gray-700">Digital seva booking and online services launched</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Members -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="about.trustMembers" class="text-3xl font-heading font-bold text-temple-red mb-3">Trust Members</h2>
+          <div class="h-0.5 w-32 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mb-6"></div>
+          <p data-i18n="about.trustDesc" class="text-gray-600 max-w-2xl mx-auto">Our dedicated trustees volunteer their time and expertise to manage temple operations.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="card-hover bg-gradient-to-br from-white to-orange-50 rounded-xl p-6 text-center shadow-sm border border-orange-100">
+            <div class="w-20 h-20 bg-gradient-to-br from-saffron-400 to-temple-red rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white text-2xl font-bold">V</span></div>
+            <h3 class="font-heading font-bold text-gray-800">Sri Vijayaradhya</h3>
+            <p data-i18n="about.chairman" class="text-saffron-600 font-medium text-sm mb-2">Chairman</p>
+            <p class="text-gray-500 text-sm">Serving since 2024</p>
+          </div>
+          <div class="card-hover bg-gradient-to-br from-white to-orange-50 rounded-xl p-6 text-center shadow-sm border border-orange-100">
+            <div class="w-20 h-20 bg-gradient-to-br from-saffron-400 to-temple-red rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white text-2xl font-bold">S</span></div>
+            <h3 class="font-heading font-bold text-gray-800">Sri Shankar B V</h3>
+            <p data-i18n="about.secretary" class="text-saffron-600 font-medium text-sm mb-2">Secretary</p>
+            <p class="text-gray-500 text-sm">Serving since 2024</p>
+          </div>
+          <div class="card-hover bg-gradient-to-br from-white to-orange-50 rounded-xl p-6 text-center shadow-sm border border-orange-100">
+            <div class="w-20 h-20 bg-gradient-to-br from-saffron-400 to-temple-red rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white text-2xl font-bold">R</span></div>
+            <h3 class="font-heading font-bold text-gray-800">Sri Ramesh Kalaivanan</h3>
+            <p data-i18n="about.treasurer" class="text-saffron-600 font-medium text-sm mb-2">Treasurer</p>
+            <p class="text-gray-500 text-sm">Serving since 2024</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-temple-red text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4"><div class="w-10 h-10 bg-saffron-500 rounded-full flex items-center justify-center"><span class="text-white text-xl font-bold">ॐ</span></div><div><h3 class="text-lg font-heading font-bold">VNS Trust</h3><p class="text-saffron-300 text-xs">Sri Vinayaka Temple</p></div></div>
+          <p class="text-gray-300 text-sm leading-relaxed">Dedicated to Lord Vinayaka, the remover of obstacles.</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-heading font-bold mb-4 text-saffron-300">Quick Links</h4>
+          <ul class="space-y-2"><li><a href="about.html" class="text-gray-300 hover:text-saffron-300 text-sm">About</a></li><li><a href="services.html" class="text-gray-300 hover:text-saffron-300 text-sm">Poojas</a></li><li><a href="events.html" class="text-gray-300 hover:text-saffron-300 text-sm">Events</a></li><li><a href="donations.html" class="text-gray-300 hover:text-saffron-300 text-sm">Donations</a></li><li><a href="contact.html" class="text-gray-300 hover:text-saffron-300 text-sm">Contact</a></li></ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-heading font-bold mb-4 text-saffron-300">Our Sevas</h4>
+          <ul class="space-y-2 text-gray-300 text-sm"><li>Ganapathi Abhishekam</li><li>Archana</li><li>Ganapathi Homam</li><li>Modaka Pooja</li></ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-heading font-bold mb-4 text-saffron-300">Visit Us</h4>
+          <div class="space-y-2 text-sm text-gray-300">
+            <p>Abhaya Ganapathi Temple,<br/>Vinayaka Nagar, Medahalli,<br/>K.R. Puram, Bangalore – 560049</p>
+            <p>+91 99013 03282</p>
+            <p>vinayakanagareekavedhike@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-red-900"><div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400"><p>&copy; 2026 VNS Trust. All rights reserved.</p><p class="mt-2 md:mt-0">Made with devotion 🙏</p></div></div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+  <script>updateAuthNav();</script>
+</body>
+</html>

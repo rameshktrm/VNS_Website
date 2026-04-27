@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - VNS Trust</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saffron: { 50:'#FFF8F0',100:'#FFECD6',200:'#FFD6A8',300:'#FFBC75',400:'#FF9F3D',500:'#FF8C00',600:'#E67A00',700:'#CC6B00' },
+            temple: { red:'#8B1A1A', darkred:'#6B0F0F', gold:'#D4A017', cream:'#FFF8F0', maroon:'#800020' }
+          },
+          fontFamily: { heading: ['Georgia','Times New Roman','serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFF8F0]">
+
+  <div class="h-1.5 bg-gradient-to-r from-temple-red via-saffron-500 to-temple-red"></div>
+
+  <!-- Dashboard top bar -->
+  <div class="bg-white shadow-sm py-4">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-saffron-500 to-temple-red rounded-full flex items-center justify-center shadow">
+          <span class="text-white text-xl font-bold">ॐ</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-heading font-bold text-temple-red leading-tight">VNS Trust</h1>
+          <p class="text-xs text-saffron-600">Sri Vinayaka Temple</p>
+        </div>
+      </a>
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="text-sm text-gray-500 hover:text-saffron-600">← Home</a>
+        <button onclick="logoutUser()" class="text-sm text-red-600 hover:text-red-800 font-medium">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-grow py-8 px-4">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Welcome header -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-heading font-bold text-temple-red" id="dash-welcome">Dashboard</h2>
+        <p class="text-gray-500 mt-1" id="dash-role-label"></p>
+      </div>
+
+      <!-- Tab navigation (Admin & Poojari get extra tabs) -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-orange-200 pb-3" id="dash-tabs"></div>
+
+      <!-- Tab content -->
+      <div id="dash-content"></div>
+
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var user = getCurrentUser();
+      if (!user) { window.location.href = 'login.html'; return; }
+
+      var role = user.role;
+      var isKn = typeof currentLang !== 'undefined' && currentLang === 'kn';
+
+      // Welcome
+      var roleName = role === 'admin' ? '🛡️ Admin' : role === 'poojari' ? '🙏 Poojari' : '👤 Devotee';
+      document.getElementById('dash-welcome').textContent = (isKn ? 'ನಮಸ್ಕಾರ, ' : 'Namaskara, ') + user.name + '!';
+      document.getElementById('dash-role-label').textContent = roleName + ' Dashboard';
+
+      // Build tabs based on role
+      var tabs = [];
+      if (role === 'devotee') {
+        tabs = [
+          { id: 'my-bookings', label: isKn ? 'ನನ್ನ ಪೂಜೆಗಳು' : 'My Bookings', icon: '📋' },
+          { id: 'book-pooja', label: isKn ? 'ಪೂಜೆ ಕಾಯ್ದಿರಿಸಿ' : 'Book a Pooja', icon: '🪷' },
+          { id: 'my-donations', label: isKn ? 'ನನ್ನ ದಾನಗಳು' : 'My Donations', icon: '💰' }
+        ];
+      } else if (role === 'poojari') {
+        tabs = [
+          { id: 'new-requests', label: isKn ? 'ಹೊಸ ವಿನಂತಿಗಳು' : 'New Requests', icon: '🔔' },
+          { id: 'accepted', label: isKn ? 'ಸ್ವೀಕೃತ' : 'Accepted', icon: '✅' },
+          { id: 'planned', label: isKn ? 'ಯೋಜಿತ' : 'Planned', icon: '📅' },
+          { id: 'in-progress', label: isKn ? 'ಪ್ರಗತಿಯಲ್ಲಿದೆ' : 'In Progress', icon: '🕉️' },
+          { id: 'completed-poojas', label: isKn ? 'ಪೂರ್ಣಗೊಂಡಿದೆ' : 'Completed', icon: '🏁' },
+          { id: 'rejected', label: isKn ? 'ತಿರಸ್ಕೃತ' : 'Rejected', icon: '❌' },
+          { id: 'today-bookings', label: isKn ? 'ಇಂದಿನ ಪೂಜೆ' : "Today's Poojas", icon: '📋' },
+          { id: 'manage-events', label: isKn ? 'ಕಾರ್ಯಕ್ರಮಗಳು' : 'Manage Events', icon: '🎉' }
+        ];
+      } else if (role === 'admin') {
+        tabs = [
+          { id: 'all-bookings', label: isKn ? 'ಎಲ್ಲಾ ಕಾಯ್ದಿರಿಸುವಿಕೆ' : 'All Bookings', icon: '📋' },
+          { id: 'all-donations', label: isKn ? 'ಎಲ್ಲಾ ದಾನಗಳು' : 'All Donations', icon: '💰' },
+          { id: 'all-contacts', label: isKn ? 'ಸಂಪರ್ಕ ಸಂದೇಶಗಳು' : 'Contact Messages', icon: '✉️' },
+          { id: 'manage-events', label: isKn ? 'ಕಾರ್ಯಕ್ರಮಗಳು' : 'Manage Events', icon: '🎉' },
+          { id: 'manage-users', label: isKn ? 'ಬಳಕೆದಾರರು' : 'Manage Users', icon: '👥' }
+        ];
+      }
+
+      // Render tabs
+      var tabsEl = document.getElementById('dash-tabs');
+      tabsEl.innerHTML = tabs.map(function (t, i) {
+        var activeClass = i === 0 ? 'bg-saffron-500 text-white shadow-md' : 'bg-white text-gray-700 hover:bg-saffron-50 border border-gray-200';
+        return '<button onclick="switchTab(\'' + t.id + '\', this)" class="px-4 py-2 rounded-lg text-sm font-medium transition-all ' + activeClass + '">' +
+          t.icon + ' ' + t.label + '</button>';
+      }).join('');
+
+      // Tab switch
+      window.switchTab = function (tabId, btnEl) {
+        // Update button styles
+        tabsEl.querySelectorAll('button').forEach(function (b) {
+          b.className = b.className.replace('bg-saffron-500 text-white shadow-md', 'bg-white text-gray-700 hover:bg-saffron-50 border border-gray-200');
+        });
+        btnEl.className = btnEl.className.replace('bg-white text-gray-700 hover:bg-saffron-50 border border-gray-200', 'bg-saffron-500 text-white shadow-md');
+        renderTab(tabId);
+      };
+
+      function renderTab(tabId) {
+        activeTabId = tabId;
+        var content = document.getElementById('dash-content');
+        var bookings = getStore('bookings');
+        var donations = getStore('donations');
+        var contacts = getStore('contacts');
+
+        if (tabId === 'my-bookings') {
+          var mine = bookings.filter(function (b) { return b.email && b.email.toLowerCase() === user.email.toLowerCase(); });
+          if (mine.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ಪೂಜೆ ಕಾಯ್ದಿರಿಸಿಲ್ಲ' : 'No bookings yet', isKn ? 'ಪೂಜೆ ಕಾಯ್ದಿರಿಸಿ' : 'Book a Pooja', 'services.html');
+            return;
+          }
+          content.innerHTML = '<div class="space-y-4">' + mine.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'my-donations') {
+          var myDon = donations.filter(function (d) { return d.email && d.email.toLowerCase() === user.email.toLowerCase(); });
+          if (myDon.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ದಾನವಿಲ್ಲ' : 'No donations yet', isKn ? 'ದಾನ ಮಾಡಿ' : 'Make a Donation', 'donations.html');
+            return;
+          }
+          content.innerHTML = '<div class="space-y-4">' + myDon.map(function (d) { return donationCard(d); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'book-pooja') {
+          content.innerHTML = '<div class="text-center py-8"><a href="services.html" class="bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-3 px-8 rounded-lg transition-all shadow-md text-lg inline-block">' + (isKn ? '🪷 ಪೂಜೆ ಪುಟಕ್ಕೆ ಹೋಗಿ' : '🪷 Go to Pooja Booking Page') + '</a></div>';
+        }
+
+        // ─── Poojari workflow tabs ─────────────────
+        else if (tabId === 'new-requests') {
+          var pending = bookings.filter(function (b) { return (b.status || 'pending') === 'pending'; });
+          pending.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+          if (pending.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಹೊಸ ವಿನಂತಿಗಳಿಲ್ಲ' : 'No new requests');
+            return;
+          }
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + pending.length + (isKn ? ' ಹೊಸ ವಿನಂತಿಗಳು' : ' new requests awaiting your review') + '</p></div>' +
+            '<div class="space-y-4">' + pending.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'accepted') {
+          var acc = bookings.filter(function (b) { return b.status === 'accepted'; });
+          acc.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+          if (acc.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಸ್ವೀಕೃತ ಪೂಜೆಗಳಿಲ್ಲ' : 'No accepted bookings');
+            return;
+          }
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + acc.length + (isKn ? ' ಸ್ವೀಕೃತ' : ' accepted — move to Planned when ready') + '</p></div>' +
+            '<div class="space-y-4">' + acc.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'planned') {
+          var plan = bookings.filter(function (b) { return b.status === 'planned'; });
+          plan.sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
+          if (plan.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಯೋಜಿತ ಪೂಜೆಗಳಿಲ್ಲ' : 'No planned poojas');
+            return;
+          }
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + plan.length + (isKn ? ' ಯೋಜಿತ ಪೂಜೆಗಳು' : ' planned poojas') + '</p></div>' +
+            '<div class="space-y-4">' + plan.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'in-progress') {
+          var prog = bookings.filter(function (b) { return b.status === 'in-progress'; });
+          if (prog.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಪ್ರಗತಿಯಲ್ಲಿ ಯಾವುದೇ ಪೂಜೆಯಿಲ್ಲ' : 'No poojas in progress');
+            return;
+          }
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + prog.length + (isKn ? ' ಪ್ರಗತಿಯಲ್ಲಿದೆ' : ' in progress') + '</p></div>' +
+            '<div class="space-y-4">' + prog.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'completed-poojas') {
+          var done = bookings.filter(function (b) { return b.status === 'completed'; });
+          done.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+          if (done.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಪೂರ್ಣಗೊಂಡ ಪೂಜೆಗಳಿಲ್ಲ' : 'No completed poojas yet');
+            return;
+          }
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + done.length + (isKn ? ' ಪೂರ್ಣಗೊಂಡಿದೆ' : ' completed') + '</p></div>' +
+            '<div class="space-y-4">' + done.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'rejected') {
+          var rej = bookings.filter(function (b) { return b.status === 'rejected'; });
+          rej.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+          if (rej.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ತಿರಸ್ಕೃತ ಪೂಜೆಗಳಿಲ್ಲ' : 'No rejected bookings');
+            return;
+          }
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + rej.length + (isKn ? ' ತಿರಸ್ಕೃತ' : ' rejected') + '</p></div>' +
+            '<div class="space-y-4">' + rej.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'all-bookings') {
+          if (bookings.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಯಾವುದೇ ಕಾಯ್ದಿರಿಸುವಿಕೆ ಇಲ್ಲ' : 'No bookings found');
+            return;
+          }
+          // Sort newest first
+          bookings.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+          var canManage = role === 'admin';
+          content.innerHTML =
+            '<div class="mb-4 flex items-center justify-between"><p class="text-sm text-gray-500">' + bookings.length + (isKn ? ' ಒಟ್ಟು ಕಾಯ್ದಿರಿಸುವಿಕೆ' : ' total bookings') + '</p></div>' +
+            '<div class="space-y-4">' + bookings.map(function (b) { return bookingCard(b, canManage); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'today-bookings') {
+          var today = new Date().toISOString().split('T')[0];
+          var todayBookings = bookings.filter(function (b) { return b.date === today; });
+          if (todayBookings.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಇಂದು ಯಾವುದೇ ಪೂಜೆ ಇಲ್ಲ' : 'No poojas scheduled for today');
+            return;
+          }
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + todayBookings.length + (isKn ? ' ಪೂಜೆಗಳು ಇಂದು' : ' poojas today') + '</p></div>' +
+            '<div class="space-y-4">' + todayBookings.map(function (b) { return bookingCard(b, false); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'all-donations') {
+          if (donations.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಯಾವುದೇ ದಾನವಿಲ್ಲ' : 'No donations found');
+            return;
+          }
+          donations.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+          var total = donations.reduce(function (s, d) { return s + (d.amount || 0); }, 0);
+          content.innerHTML =
+            '<div class="mb-4 flex items-center justify-between"><p class="text-sm text-gray-500">' + donations.length + (isKn ? ' ದಾನಗಳು' : ' donations') + ' — <strong>₹' + total.toLocaleString() + '</strong> ' + (isKn ? 'ಒಟ್ಟು' : 'total') + '</p></div>' +
+            '<div class="space-y-4">' + donations.map(function (d) { return donationCard(d); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'all-contacts') {
+          if (contacts.length === 0) {
+            content.innerHTML = emptyState(isKn ? 'ಯಾವುದೇ ಸಂದೇಶಗಳಿಲ್ಲ' : 'No messages');
+            return;
+          }
+          contacts.sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+          content.innerHTML = '<div class="space-y-4">' + contacts.map(function (c) { return contactCard(c); }).join('') + '</div>';
+        }
+
+        else if (tabId === 'manage-events') {
+          var events = getAllEvents();
+          var categoryOpts = ['Special Pooja', 'Major Festival', 'Cultural Program', 'Community Service'].map(function(c) {
+            return '<option value="' + c + '">' + c + '</option>';
+          }).join('');
+
+          var formHtml = '<div class="bg-white rounded-xl p-6 shadow-sm border border-orange-100 mb-6">' +
+            '<h3 class="font-heading font-bold text-temple-red mb-4">' + (isKn ? 'ಹೊಸ ಕಾರ್ಯಕ್ರಮ ಸೇರಿಸಿ' : 'Add New Event') + '</h3>' +
+            '<form id="add-event-form" class="space-y-4">' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+            '<div><label class="form-label">' + (isKn ? 'ಶೀರ್ಷಿಕೆ (English)' : 'Title (English)') + ' *</label><input id="evt-title" type="text" required class="form-input" placeholder="Event name"/></div>' +
+            '<div><label class="form-label">' + (isKn ? 'ಶೀರ್ಷಿಕೆ (ಕನ್ನಡ)' : 'Title (Kannada)') + '</label><input id="evt-titleKn" type="text" class="form-input font-kannada" placeholder="ಕನ್ನಡದಲ್ಲಿ ಶೀರ್ಷಿಕೆ"/></div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+            '<div><label class="form-label">' + (isKn ? 'ವಿವರಣೆ (English)' : 'Description (English)') + ' *</label><textarea id="evt-desc" rows="2" required class="form-input" placeholder="Brief description"></textarea></div>' +
+            '<div><label class="form-label">' + (isKn ? 'ವಿವರಣೆ (ಕನ್ನಡ)' : 'Description (Kannada)') + '</label><textarea id="evt-descKn" rows="2" class="form-input font-kannada" placeholder="ಕನ್ನಡದಲ್ಲಿ ವಿವರಣೆ"></textarea></div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">' +
+            '<div><label class="form-label">' + (isKn ? 'ದಿನಾಂಕ' : 'Date') + ' *</label><input id="evt-date" type="date" required class="form-input"/></div>' +
+            '<div><label class="form-label">' + (isKn ? 'ಸಮಯ' : 'Time') + ' *</label><input id="evt-time" type="text" required class="form-input" placeholder="6:00 PM – 8:00 PM"/></div>' +
+            '<div><label class="form-label">' + (isKn ? 'ವರ್ಗ' : 'Category') + '</label><select id="evt-category" class="form-input">' + categoryOpts + '</select></div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+            '<div><label class="form-label">' + (isKn ? 'ಸ್ಥಳ (English)' : 'Venue (English)') + '</label><input id="evt-venue" type="text" class="form-input" placeholder="Main Temple"/></div>' +
+            '<div><label class="form-label">' + (isKn ? 'ಸ್ಥಳ (ಕನ್ನಡ)' : 'Venue (Kannada)') + '</label><input id="evt-venueKn" type="text" class="form-input font-kannada" placeholder="ಮುಖ್ಯ ದೇವಾಲಯ"/></div>' +
+            '</div>' +
+            '<button type="submit" class="bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-2 px-6 rounded-lg transition-all shadow-md text-sm">' + (isKn ? 'ಕಾರ್ಯಕ್ರಮ ಸೇರಿಸಿ' : 'Add Event') + '</button>' +
+            '</form></div>';
+
+          var listHtml = '';
+          if (events.length > 0) {
+            listHtml = '<div class="mb-4"><p class="text-sm text-gray-500">' + events.length + (isKn ? ' ಕಾರ್ಯಕ್ರಮಗಳು' : ' events') + '</p></div>' +
+              '<div class="space-y-3">' + events.map(function(ev) {
+                var ed = formatEventDate(ev.date);
+                var catColor = CATEGORY_COLORS[ev.category] || 'bg-gray-100 text-gray-700';
+                return '<div class="bg-white rounded-xl p-4 shadow-sm border border-orange-100 flex items-center gap-4">' +
+                  '<div class="w-16 text-center flex-shrink-0"><span class="text-2xl font-bold text-temple-red">' + ed.day + '</span><br/><span class="text-xs text-gray-500 font-medium">' + ed.month + '</span></div>' +
+                  '<div class="flex-grow">' +
+                  '<div class="flex flex-wrap items-center gap-2 mb-1"><h4 class="font-bold text-gray-800">' + (ev.title || '') + '</h4>' +
+                  '<span class="text-xs font-medium px-2 py-0.5 rounded-full ' + catColor + '">' + (ev.category || '') + '</span></div>' +
+                  '<p class="text-sm text-gray-500">' + (ev.time || '') + ' · ' + (ev.venue || '') + '</p>' +
+                  '</div>' +
+                  '<button onclick="removeEvent(' + ev.id + ')" class="text-xs text-red-600 hover:text-red-800 font-medium flex-shrink-0" title="Delete">🗑️ ' + (isKn ? 'ತೆಗೆಯಿರಿ' : 'Delete') + '</button>' +
+                  '</div>';
+              }).join('') + '</div>';
+          } else {
+            listHtml = '<div class="text-center py-8"><div class="text-4xl mb-3">📋</div><p class="text-gray-500">' + (isKn ? 'ಯಾವುದೇ ಕಾರ್ಯಕ್ರಮಗಳಿಲ್ಲ' : 'No events yet. Add your first event above!') + '</p></div>';
+          }
+
+          content.innerHTML = formHtml + listHtml;
+
+          // Attach form submit handler
+          document.getElementById('add-event-form').addEventListener('submit', function(ev) {
+            ev.preventDefault();
+            var record = {
+              title: document.getElementById('evt-title').value.trim(),
+              titleKn: document.getElementById('evt-titleKn').value.trim() || '',
+              desc: document.getElementById('evt-desc').value.trim(),
+              descKn: document.getElementById('evt-descKn').value.trim() || '',
+              date: document.getElementById('evt-date').value,
+              time: document.getElementById('evt-time').value.trim(),
+              category: document.getElementById('evt-category').value,
+              venue: document.getElementById('evt-venue').value.trim() || 'Main Temple',
+              venueKn: document.getElementById('evt-venueKn').value.trim() || ''
+            };
+            addToStore('events', record);
+            showToast(isKn ? 'ಕಾರ್ಯಕ್ರಮ ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ!' : 'Event added successfully!', 'success');
+            renderTab('manage-events');
+          });
+        }
+
+        else if (tabId === 'manage-users') {
+          var users = getAllUsers();
+          content.innerHTML =
+            '<div class="mb-4"><p class="text-sm text-gray-500">' + users.length + (isKn ? ' ಬಳಕೆದಾರರು' : ' users') + '</p></div>' +
+            '<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="bg-orange-50 text-left">' +
+            '<th class="p-3 rounded-tl-lg">' + (isKn ? 'ಹೆಸರು' : 'Name') + '</th>' +
+            '<th class="p-3">' + (isKn ? 'ಇಮೇಲ್' : 'Email') + '</th>' +
+            '<th class="p-3">' + (isKn ? 'ಪಾತ್ರ' : 'Role') + '</th>' +
+            '<th class="p-3 rounded-tr-lg">' + (isKn ? 'ಕ್ರಿಯೆ' : 'Action') + '</th>' +
+            '</tr></thead><tbody>' +
+            users.map(function (u) {
+              var isSelf = u.id === user.id;
+              var roleOpts = ['devotee', 'poojari', 'admin'].map(function (r) {
+                return '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + r.charAt(0).toUpperCase() + r.slice(1) + '</option>';
+              }).join('');
+              return '<tr class="border-b border-orange-100">' +
+                '<td class="p-3 font-medium">' + u.name + '</td>' +
+                '<td class="p-3 text-gray-500">' + u.email + '</td>' +
+                '<td class="p-3">' +
+                  (isSelf ? '<span class="text-xs bg-saffron-100 text-saffron-700 px-2 py-1 rounded-full">' + u.role + ' (you)</span>' :
+                  '<select onchange="changeRole(' + u.id + ', this.value)" class="text-xs border border-gray-200 rounded px-2 py-1">' + roleOpts + '</select>') +
+                '</td>' +
+                '<td class="p-3">' +
+                  (isSelf ? '—' : '<button onclick="removeUser(' + u.id + ')" class="text-xs text-red-600 hover:underline">' + (isKn ? 'ತೆಗೆಯಿರಿ' : 'Remove') + '</button>') +
+                '</td></tr>';
+            }).join('') +
+            '</tbody></table></div>';
+        }
+      }
+
+      // ─── Card renderers ──────────────────────────
+      function statusBadge(status) {
+        var colors = {
+          pending: 'bg-yellow-100 text-yellow-700',
+          accepted: 'bg-emerald-100 text-emerald-700',
+          rejected: 'bg-red-100 text-red-700',
+          planned: 'bg-indigo-100 text-indigo-700',
+          'in-progress': 'bg-amber-100 text-amber-700',
+          confirmed: 'bg-green-100 text-green-700',
+          completed: 'bg-blue-100 text-blue-700',
+          cancelled: 'bg-red-100 text-red-700',
+          unread: 'bg-yellow-100 text-yellow-700',
+          read: 'bg-gray-100 text-gray-600'
+        };
+        var labels = {
+          pending: isKn ? 'ಬಾಕಿ' : 'Pending',
+          accepted: isKn ? 'ಸ್ವೀಕೃತ' : 'Accepted',
+          rejected: isKn ? 'ತಿರಸ್ಕೃತ' : 'Rejected',
+          planned: isKn ? 'ಯೋಜಿತ' : 'Planned',
+          'in-progress': isKn ? 'ಪ್ರಗತಿಯಲ್ಲಿದೆ' : 'In Progress',
+          confirmed: isKn ? 'ದೃಢೀಕೃತ' : 'Confirmed',
+          completed: isKn ? 'ಪೂರ್ಣ' : 'Completed',
+          cancelled: isKn ? 'ರದ್ದು' : 'Cancelled'
+        };
+        var c = colors[status] || 'bg-gray-100 text-gray-600';
+        var l = labels[status] || status || 'pending';
+        return '<span class="text-xs font-medium px-2 py-0.5 rounded-full ' + c + '">' + l + '</span>';
+      }
+
+      function bookingCard(b, canManage) {
+        var st = b.status || 'pending';
+        var html = '<div class="bg-white rounded-xl p-5 shadow-sm border border-orange-100">' +
+          '<div class="flex flex-wrap items-start justify-between gap-2 mb-3">' +
+          '<div><h3 class="font-bold text-gray-800">' + (b.poojaType || 'Pooja') + '</h3>' +
+          '<p class="text-sm text-gray-500">' + (b.name || '') + ' &middot; ' + (b.date || '') + '</p></div>' +
+          '<div class="flex items-center gap-2">' +
+          '<span class="font-bold text-orange-600">₹' + (b.amount || 0).toLocaleString() + '</span>' +
+          statusBadge(st) + '</div></div>' +
+          '<div class="flex flex-wrap gap-4 text-xs text-gray-500">' +
+          '<span>📧 ' + (b.email || '') + '</span><span>📞 ' + (b.phone || '') + '</span>';
+        if (b.nakshatram) html += '<span>⭐ ' + b.nakshatram + '</span>';
+        if (b.gothram) html += '<span>🔱 ' + b.gothram + '</span>';
+        html += '</div>';
+
+        // Poojari workflow actions
+        if (role === 'poojari') {
+          html += '<div class="mt-3 pt-3 border-t border-orange-50 flex flex-wrap gap-2">';
+          if (st === 'pending') {
+            html += '<button onclick="updateStatus(' + b.id + ',\'accepted\')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-medium">✅ ' + (isKn ? 'ಸ್ವೀಕರಿಸಿ' : 'Accept') + '</button>';
+            html += '<button onclick="updateStatus(' + b.id + ',\'rejected\')" class="text-xs px-3 py-1.5 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 font-medium">❌ ' + (isKn ? 'ತಿರಸ್ಕರಿಸಿ' : 'Reject') + '</button>';
+          } else if (st === 'accepted') {
+            html += '<button onclick="updateStatus(' + b.id + ',\'planned\')" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-medium">📅 ' + (isKn ? 'ಯೋಜಿತ' : 'Move to Planned') + '</button>';
+          } else if (st === 'planned') {
+            html += '<button onclick="updateStatus(' + b.id + ',\'in-progress\')" class="text-xs px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 font-medium">🕉️ ' + (isKn ? 'ಪ್ರಾರಂಭಿಸಿ' : 'Start Pooja') + '</button>';
+          } else if (st === 'in-progress') {
+            html += '<button onclick="updateStatus(' + b.id + ',\'completed\')" class="text-xs px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium">🏁 ' + (isKn ? 'ಪೂರ್ಣಗೊಳಿಸಿ' : 'Mark Completed') + '</button>';
+          }
+          html += '</div>';
+        }
+
+        // Admin actions
+        if (canManage) {
+          html += '<div class="mt-3 pt-3 border-t border-orange-50 flex gap-2">' +
+            '<button onclick="updateStatus(' + b.id + ',\'confirmed\')" class="text-xs px-3 py-1 rounded bg-green-50 text-green-700 hover:bg-green-100">Confirm</button>' +
+            '<button onclick="updateStatus(' + b.id + ',\'completed\')" class="text-xs px-3 py-1 rounded bg-blue-50 text-blue-700 hover:bg-blue-100">Complete</button>' +
+            '<button onclick="updateStatus(' + b.id + ',\'cancelled\')" class="text-xs px-3 py-1 rounded bg-red-50 text-red-700 hover:bg-red-100">Cancel</button>' +
+            '</div>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function donationCard(d) {
+        return '<div class="bg-white rounded-xl p-5 shadow-sm border border-orange-100">' +
+          '<div class="flex flex-wrap items-start justify-between gap-2 mb-2">' +
+          '<div><h3 class="font-bold text-gray-800">' + (d.purpose || 'Donation') + '</h3>' +
+          '<p class="text-sm text-gray-500">' + (d.name || '') + '</p></div>' +
+          '<span class="font-bold text-orange-600 text-lg">₹' + (d.amount || 0).toLocaleString() + '</span></div>' +
+          '<div class="flex flex-wrap gap-4 text-xs text-gray-500">' +
+          '<span>📧 ' + (d.email || '') + '</span><span>📞 ' + (d.phone || '') + '</span>' +
+          '<span>📅 ' + new Date(d.createdAt || Date.now()).toLocaleDateString() + '</span></div></div>';
+      }
+
+      function contactCard(c) {
+        return '<div class="bg-white rounded-xl p-5 shadow-sm border border-orange-100">' +
+          '<div class="flex flex-wrap items-start justify-between gap-2 mb-2">' +
+          '<div><h3 class="font-bold text-gray-800">' + (c.subject || 'Message') + '</h3>' +
+          '<p class="text-sm text-gray-500">' + (c.name || '') + ' &middot; ' + (c.email || '') + '</p></div>' +
+          statusBadge(c.status) + '</div>' +
+          '<p class="text-sm text-gray-600">' + (c.message || '') + '</p></div>';
+      }
+
+      function emptyState(msg, btnLabel, btnHref) {
+        var html = '<div class="text-center py-16"><div class="text-5xl mb-4">📭</div>' +
+          '<p class="text-gray-500 text-lg">' + msg + '</p>';
+        if (btnLabel && btnHref) {
+          html += '<a href="' + btnHref + '" class="inline-block mt-4 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-2 px-6 rounded-lg">' + btnLabel + '</a>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      // ─── Admin / Poojari actions ──────────────────────────
+      var activeTabId = tabs[0].id;
+
+      window.updateStatus = function (id, status) {
+        var all = getStore('bookings');
+        for (var i = 0; i < all.length; i++) {
+          if (all[i].id === id) { all[i].status = status; break; }
+        }
+        localStorage.setItem('vns_bookings', JSON.stringify(all));
+        renderTab(activeTabId);
+      };
+
+      window.changeRole = function (userId, newRole) {
+        updateUserRole(userId, newRole);
+        renderTab('manage-users');
+      };
+
+      window.removeUser = function (userId) {
+        if (confirm('Remove this user?')) {
+          deleteUser(userId);
+          renderTab('manage-users');
+        }
+      };
+
+      window.removeEvent = function (id) {
+        if (confirm(isKn ? 'ಈ ಕಾರ್ಯಕ್ರಮವನ್ನು ತೆಗೆಯಬೇಕೆ?' : 'Delete this event?')) {
+          deleteEvent(id);
+          showToast(isKn ? 'ಕಾರ್ಯಕ್ರಮ ತೆಗೆಯಲಾಗಿದೆ' : 'Event deleted', 'success');
+          renderTab('manage-events');
+        }
+      };
+
+      // Show first tab
+      renderTab(tabs[0].id);
+    })();
+  </script>
+</body>
+</html>

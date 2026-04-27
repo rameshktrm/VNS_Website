@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - VNS Trust</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saffron: { 50:'#FFF8F0',100:'#FFECD6',200:'#FFD6A8',300:'#FFBC75',400:'#FF9F3D',500:'#FF8C00',600:'#E67A00',700:'#CC6B00' },
+            temple: { red:'#8B1A1A', darkred:'#6B0F0F', gold:'#D4A017', cream:'#FFF8F0', maroon:'#800020' }
+          },
+          fontFamily: { heading: ['Georgia','Times New Roman','serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFF8F0]">
+
+  <div class="h-1.5 bg-gradient-to-r from-temple-red via-saffron-500 to-temple-red"></div>
+
+  <!-- Simple top bar -->
+  <div class="bg-white shadow-sm py-4">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-saffron-500 to-temple-red rounded-full flex items-center justify-center shadow">
+          <span class="text-white text-xl font-bold">ॐ</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-heading font-bold text-temple-red leading-tight">VNS Trust</h1>
+          <p class="text-xs text-saffron-600">Sri Vinayaka Temple</p>
+        </div>
+      </a>
+      <a href="index.html" class="text-sm text-gray-500 hover:text-saffron-600">← Back to Home</a>
+    </div>
+  </div>
+
+  <main class="flex-grow flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-md">
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 bg-gradient-to-br from-saffron-400 to-temple-red rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <span class="text-3xl">🔐</span>
+        </div>
+        <h2 class="text-2xl font-heading font-bold text-temple-red" data-i18n="auth.loginTitle">Welcome Back</h2>
+        <p class="text-gray-500 mt-1 text-sm" data-i18n="auth.loginSubtitle">Sign in to your VNS Trust account</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg p-8 border border-orange-100">
+        <div id="login-error" class="hidden mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg"></div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label class="form-label" for="login-email" data-i18n="auth.email">Email Address</label>
+            <input type="email" id="login-email" required class="form-input" placeholder="your@email.com" autocomplete="email" />
+          </div>
+          <div>
+            <label class="form-label" for="login-password" data-i18n="auth.password">Password</label>
+            <input type="password" id="login-password" required class="form-input" placeholder="Enter your password" minlength="6" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="w-full bg-saffron-500 hover:bg-saffron-600 text-white font-semibold py-3 rounded-lg transition-all shadow-md text-lg" data-i18n="auth.loginBtn">Sign In</button>
+        </form>
+
+        <div class="mt-6 text-center text-sm text-gray-500">
+          <span data-i18n="auth.noAccount">Don't have an account?</span>
+          <a href="register.html" class="text-saffron-600 font-semibold hover:underline ml-1" data-i18n="auth.registerLink">Register here</a>
+        </div>
+      </div>
+
+      <!-- Quick info -->
+      <div class="mt-6 bg-white/60 rounded-xl p-4 border border-orange-100 text-xs text-gray-500">
+        <p class="font-semibold text-gray-700 mb-2">Demo Accounts:</p>
+        <div class="space-y-1">
+          <p>🛡️ <strong>Admin:</strong> admin@vnstrust.org / admin123</p>
+          <p>🙏 <strong>Poojari:</strong> poojari@vnstrust.org / poojari123</p>
+          <p>👤 <strong>Devotee:</strong> Register a new account</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/lang.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (isLoggedIn()) window.location.href = 'dashboard.html';
+
+    function handleLogin(e) {
+      e.preventDefault();
+      var errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+
+      var email = document.getElementById('login-email').value.trim();
+      var password = document.getElementById('login-password').value;
+      var result = loginUser(email, password);
+
+      if (result.ok) {
+        window.location.href = 'dashboard.html';
+      } else {
+        errEl.textContent = result.msg;
+        errEl.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
