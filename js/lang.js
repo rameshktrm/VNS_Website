@@ -1,5 +1,5 @@
 /* ========================================================
-   VNS Trust — Language Switcher (English ↔ Kannada)
+   VNS Association — Language Switcher (English ↔ Kannada)
    ======================================================== */
 
 var currentLang = localStorage.getItem('vns_lang') || 'en';
@@ -69,8 +69,8 @@ var KN = {
   'about.cultural': 'ಸಾಂಸ್ಕೃತಿಕ ಸಂರಕ್ಷಣೆ',
   'about.culturalDesc': 'ಹಿಂದೂ ಸಂಸ್ಕೃತಿ, ಕಲೆ, ಸಂಗೀತ ಮತ್ತು ವೈದಿಕ ಜ್ಞಾನವನ್ನು ಉತ್ತೇಜಿಸುವುದು.',
   'about.journey': 'ನಮ್ಮ ಪಯಣ',
-  'about.trustMembers': 'ಟ್ರಸ್ಟ್ ಸದಸ್ಯರು',
-  'about.trustDesc': 'ನಮ್ಮ ಸಮರ್ಪಿತ ಟ್ರಸ್ಟಿಗಳು ದೇವಾಲಯ ಕಾರ್ಯಾಚರಣೆ ನಿರ್ವಹಣೆಗಾಗಿ ತಮ್ಮ ಸಮಯ ಮತ್ತು ಪರಿಣತಿಯನ್ನು ಸ್ವಯಂಸೇವೆ ನೀಡುತ್ತಾರೆ.',
+  'about.trustMembers': 'ಸಂಘದ ಸದಸ್ಯರು',
+  'about.trustDesc': 'ನಮ್ಮ ಸಮರ್ಪಿತ ಸದಸ್ಯರು ದೇವಾಲಯ ಕಾರ್ಯಾಚರಣೆ ನಿರ್ವಹಣೆಗಾಗಿ ತಮ್ಮ ಸಮಯ ಮತ್ತು ಪರಿಣತಿಯನ್ನು ಸ್ವಯಂಸೇವೆ ನೀಡುತ್ತಾರೆ.',
   'about.chairman': 'ಅಧ್ಯಕ್ಷರು',
   'about.secretary': 'ಕಾರ್ಯದರ್ಶಿ',
   'about.treasurer': 'ಖಜಾಂಚಿ',

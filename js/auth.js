@@ -1,5 +1,5 @@
 /* ========================================================
-   VNS Trust — Authentication & Role-Based Access
+   VNS Association — Authentication & Role-Based Access
    Roles: devotee, poojari, admin
    Data stored in localStorage
    ======================================================== */

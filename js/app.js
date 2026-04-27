@@ -1,5 +1,5 @@
 /* ========================================================
-   VNS Trust — Sri Vinayaka Temple — App Logic
+   VNS Association — Sri Vinayaka Temple — App Logic
    Data is stored in localStorage (browser)
    ======================================================== */
 
